@@ -65,6 +65,10 @@ summary{
   border:1px solid #000;
   font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;
 }
+.no-img img{display:none}
+.no-img .caption{container-type:normal;gap:4px 16px}
+.no-img h1{font-size:16px}
+.no-img nav{font-size:13px;gap:12px}
 @media(max-width:600px){
   h1{font-size:20px}
   nav{gap:8px;font-size:11px}
@@ -75,7 +79,7 @@ summary{
 </head>
 <body>
 <div class="fig">
-<img src="photo.png">
+<img src="photo.png" alt="" onerror="this.closest('.fig').classList.add('no-img')">
 <div class="caption">
 <h1>Nichole Yu.</h1>
 <nav>
