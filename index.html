@@ -15,25 +15,92 @@ body{
   justify-content:center;
   background:#fff;
   color:#000;
-  font-family:Arial,Helvetica,sans-serif;
+  font-family:"Times New Roman",Times,serif;
 }
-h1{font-weight:normal;font-size:28px;margin:0 0 8px}
-nav{display:flex;justify-content:center;gap:12px;font-size:12px;white-space:nowrap}
-a{color:#0000ee}
+.fig{width:min-content}
+.caption{
+  container-type:inline-size;
+  display:flex;
+  justify-content:center;
+  align-items:baseline;
+  gap:0.5em 3.8cqw
+}
+h1{
+  font-weight:bold;
+  font-size:3.8cqw;
+  margin:0;
+  white-space:nowrap
+}
+nav{
+  display:flex;
+  justify-content:center;
+  gap:2.9cqw;
+  font-size:3.1cqw;
+  white-space:nowrap
+}
+img{
+  display:block;
+  max-width:min(420px,85vw);
+  max-height:65vh;
+  width:auto;
+  height:auto;
+  margin:0 0 8px
+}
+a{color:#000}
+details{
+  width:min(720px,92vw);
+  margin:24px 0 0
+}
+summary{
+  font-size:13px;
+  text-align:center;
+  cursor:pointer
+}
+#pre{
+  box-sizing:border-box;
+  max-height:600px;
+  overflow:auto;
+  margin:12px 0 32px;
+  padding:12px;
+  border:1px solid #000;
+  font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;
+}
 @media(max-width:600px){
   h1{font-size:20px}
   nav{gap:8px;font-size:11px}
+  summary{font-size:11px}
+  #pre{font-size:11px}
 }
 </style>
 </head>
 <body>
-<h1>Nichole Yu</h1>
+<div class="fig">
+<img src="photo.png">
+<div class="caption">
+<h1>Nichole Yu.</h1>
 <nav>
 <a href="https://www.instagram.com/nicholeyu_/" target="_blank" rel="noopener">Instagram</a>
 <a href="https://www.tiktok.com/@nicholeyu_" target="_blank" rel="noopener">TikTok</a>
 <a href="https://www.youtube.com/@nichole_yu" target="_blank" rel="noopener">YouTube</a>
 <a href="https://github.com/nicholeyucode" target="_blank" rel="noopener">GitHub</a>
+<a href="mailto:syn@nicholeyu.com" target="_blank" rel="noopener">Contact</a>
 </nav>
+</div>
+</div>
+<details>
+<summary id="loc">show webpage source code</summary>
+<pre id="pre"></pre>
+</details>
+
+<!-- render source code, credit: felix roos (garten.salat.dev) -->
+<script>
+fetch(".")
+  .then((res) => res.text())
+  .then((src) => {
+    const loc = src.split("\n").length;
+    document.querySelector("#loc").textContent += ` (${loc} loc)`;
+    document.querySelector("#pre").textContent = src;
+  });
+</script>
 </body>
 </html>
-
